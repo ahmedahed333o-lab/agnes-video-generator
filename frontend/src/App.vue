@@ -80,7 +80,9 @@ function navLabel(key: string): string {
   return key === 'filmStudioNav' ? 'استوديو الأفلام' : stripEmoji(t(key))
 }
 
-function openFilmShotInGenerator() {
+function openFilmShotInGenerator(payload: { prompt: string; shotTitle: string; projectTitle: string }) {
+  appState.filmStudioHandoffPrompt = payload.prompt
+  appState.filmStudioHandoffTitle = payload.projectTitle + ' · ' + payload.shotTitle
   appState.currentTaskType = 'simple'
   rememberTaskType('simple')
   switchMainTab('create')

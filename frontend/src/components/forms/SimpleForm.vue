@@ -71,6 +71,21 @@ const videoAdvancedOpen = ref(true)
 const paidConfirmed = ref(false)
 // 草稿只恢复提示词，避免老草稿里的 9:16 / 非法时长污染新预设
 const draftPromptRestored = ref(false)
+const filmStudioPromptImported = ref(false)
+const filmStudioImportedTitle = ref('')
+
+watch(
+  () => appState.filmStudioHandoffPrompt,
+  (prompt) => {
+    if (typeof prompt !== 'string' || !prompt.trim()) return
+    video.prompt = prompt
+    filmStudioPromptImported.value = true
+    filmStudioImportedTitle.value = appState.filmStudioHandoffTitle || 'لقطة من استوديو الأفلام'
+    appState.filmStudioHandoffPrompt = ''
+    appState.filmStudioHandoffTitle = ''
+  },
+  { immediate: true },
+)
 
 // Image form
 const image = reactive({
@@ -460,6 +475,7 @@ async function submitImage() {
             <label class="label">{{ t('promptLabel') }} <span class="text-danger">*</span></label>
             <textarea v-model="video.prompt" rows="4" :placeholder="t('promptPlaceholder')" class="field"></textarea>
             <p v-if="draftPromptRestored" class="hint mt-1.5">{{ t('simpleDraftRestored') }}</p>
+            <p v-if="filmStudioPromptImported" class="hint mt-1.5" role="status">تم إدراج برومبت «{{ filmStudioImportedTitle }}» من استوديو الأفلام. راجعه واضبط الإعدادات قبل الضغط على إنشاء.</p>
           </div>
 
           <!-- 预设摘要 + 修改/恢复默认 -->

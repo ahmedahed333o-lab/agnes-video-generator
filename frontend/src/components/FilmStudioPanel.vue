@@ -15,7 +15,7 @@ import {
   type Shot,
 } from '@/filmStudio'
 
-const emit = defineEmits<{ openGenerator: [] }>()
+const emit = defineEmits<{ openGenerator: [payload: { prompt: string; shotTitle: string; projectTitle: string }] }>()
 
 type StudioState = { projects: FilmProject[]; activeProjectId: string }
 type StudioTab = 'overview' | 'story' | 'characters' | 'locations' | 'scenes' | 'continuity'
@@ -264,13 +264,19 @@ function copyShotPrompt() {
 
 async function copyAndOpenGenerator() {
   if (!activeProject.value || !selectedScene.value || !selectedShot.value) return
+  const prompt = buildShotPrompt(activeProject.value, selectedScene.value, selectedShot.value)
   try {
-    await navigator.clipboard.writeText(buildShotPrompt(activeProject.value, selectedScene.value, selectedShot.value))
-    copyStatus.value = 'تم نسخ البرومبت الكامل. الصقه في حقل الفيديو داخل مولّد Agnes.'
-    emit('openGenerator')
+    await navigator.clipboard.writeText(prompt)
+    copyStatus.value = 'تم نقل البرومبت إلى مولّد Agnes. راجعه قبل بدء التوليد.'
   } catch {
-    copyStatus.value = 'تعذّر الوصول إلى الحافظة. استخدم زر نسخ البرومبت ثم افتح مولّد Agnes يدويًا.'
+    // App-state handoff still fills the form when clipboard access is unavailable.
+    copyStatus.value = 'تم نقل البرومبت إلى حقل المولّد. يمكنك نسخه يدويًا أيضًا عند الحاجة.'
   }
+  emit('openGenerator', {
+    prompt,
+    shotTitle: selectedShot.value.title,
+    projectTitle: activeProject.value.title,
+  })
 }
 
 function approveShot(shot: Shot) {

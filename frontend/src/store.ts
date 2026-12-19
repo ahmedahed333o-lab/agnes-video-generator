@@ -34,6 +34,9 @@ export const appState = reactive({
   progressOrigin: 'create' as 'create' | 'list' | 'gallery',
   // 任务类型 tab（v8.0：默认 simple + 记住上次选择）
   currentTaskType: loadTaskType() as TaskType | string,
+  // One-shot handoff from Film Studio into the simple video prompt field.
+  filmStudioHandoffPrompt: '' as string,
+  filmStudioHandoffTitle: '' as string,
   // 运行中任务
   isTaskRunning: false,
   currentTaskId: null as string | null,
