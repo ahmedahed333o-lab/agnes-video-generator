@@ -270,6 +270,12 @@ function copyShotPrompt() {
 async function copyAndOpenGenerator() {
   if (!activeProject.value || !selectedScene.value || !selectedShot.value) return
   const prompt = buildShotPrompt(activeProject.value, selectedScene.value, selectedShot.value)
+  // Emit synchronously from the click gesture so standalone hosts may open a new tab.
+  emit('openGenerator', {
+    prompt,
+    shotTitle: selectedShot.value.title,
+    projectTitle: activeProject.value.title,
+  })
   try {
     await navigator.clipboard.writeText(prompt)
     copyStatus.value = 'تم نقل البرومبت إلى مولّد Agnes. راجعه قبل بدء التوليد.'
@@ -277,11 +283,6 @@ async function copyAndOpenGenerator() {
     // App-state handoff still fills the form when clipboard access is unavailable.
     copyStatus.value = 'تم نقل البرومبت إلى حقل المولّد. يمكنك نسخه يدويًا أيضًا عند الحاجة.'
   }
-  emit('openGenerator', {
-    prompt,
-    shotTitle: selectedShot.value.title,
-    projectTitle: activeProject.value.title,
-  })
 }
 
 function approveShot(shot: Shot) {

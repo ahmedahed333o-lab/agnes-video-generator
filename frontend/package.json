@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node -e \"require('fs').rmSync('../static/assets',{recursive:true,force:true})\" && vue-tsc --noEmit && vite build",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:film-studio": "vue-tsc --noEmit && vite build --config vite.film-studio.config.ts && node -e \"const fs=require('fs');fs.copyFileSync('../film-studio-dist/film-studio.html','../film-studio-dist/index.html')\""
   },
   "dependencies": {
     "vue": "^3.4.21"

@@ -38,13 +38,15 @@ jobs:
 
       - name: Type-check and build production assets
         working-directory: frontend
-        run: npm run build
+        run: |
+          npm run build
+          npm run build:film-studio
 
       - name: Commit generated static assets when changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add static/
+          git add static/ film-studio-dist/
           if git diff --cached --quiet; then
             echo "Static assets are already synchronized."
             exit 0
