@@ -269,6 +269,11 @@ function shotStatusLabel(status: Shot['status']) {
   return status === 'approved' ? 'معتمدة' : status === 'generated' ? 'تم توليدها' : 'مسودة'
 }
 
+function hideBrokenImage(event: Event) {
+  const image = event.target as HTMLImageElement | null
+  if (image) image.style.display = 'none'
+}
+
 function severityLabel(severity: 'error' | 'warning' | 'info') {
   return severity === 'error' ? 'خطأ' : severity === 'warning' ? 'تنبيه' : 'معلومة'
 }
@@ -406,7 +411,7 @@ function formatDuration(seconds: number) {
             <label class="fs-field fs-span-2"><span>الصوت وطريقة الكلام</span><textarea v-model="selectedCharacter.voice" rows="2" class="fs-textarea"></textarea></label>
             <label class="fs-field fs-span-2"><span>وصف مرجعي للتوليد (Visual Lock)</span><textarea v-model="selectedCharacter.visualPrompt" rows="4" class="fs-textarea"></textarea></label>
           </div>
-          <div v-if="selectedCharacter.referenceUrl" class="fs-reference-preview"><img :src="selectedCharacter.referenceUrl" alt="الصورة المرجعية للشخصية" @error="($event.target as HTMLImageElement).style.display = 'none'" /><span>الصورة المرجعية المحفوظة</span></div>
+          <div v-if="selectedCharacter.referenceUrl" class="fs-reference-preview"><img :src="selectedCharacter.referenceUrl" alt="الصورة المرجعية للشخصية" @error="hideBrokenImage" /><span>الصورة المرجعية المحفوظة</span></div>
         </article>
         <article v-else class="fs-card fs-empty">اختر شخصية من القائمة أو أضف شخصية جديدة.</article>
       </div>
@@ -430,7 +435,7 @@ function formatDuration(seconds: number) {
             <label class="fs-field"><span>لوحة الألوان</span><textarea v-model="selectedLocation.palette" rows="3" class="fs-textarea"></textarea></label>
             <label class="fs-field fs-span-2"><span>الأثاث والإكسسوارات المتكررة</span><textarea v-model="selectedLocation.props" rows="3" class="fs-textarea"></textarea></label>
           </div>
-          <div v-if="selectedLocation.referenceUrl" class="fs-reference-preview"><img :src="selectedLocation.referenceUrl" alt="مرجع الموقع" @error="($event.target as HTMLImageElement).style.display = 'none'" /><span>المرجع البصري للموقع</span></div>
+          <div v-if="selectedLocation.referenceUrl" class="fs-reference-preview"><img :src="selectedLocation.referenceUrl" alt="مرجع الموقع" @error="hideBrokenImage" /><span>المرجع البصري للموقع</span></div>
         </article>
         <article v-else class="fs-card fs-empty">اختر موقعًا من القائمة أو أضف موقعًا جديدًا.</article>
       </div>
