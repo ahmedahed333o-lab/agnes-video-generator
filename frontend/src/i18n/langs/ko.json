@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "프로젝트",
   "whatsNew.kindSite": "공식 사이트",
   "mozhenzhenHint": "AI 구매 전 모진진에서 확인하세요:",
-  "mozhenzhenEntry": "모델 검증 및 가격 비교"
+  "mozhenzhenEntry": "모델 검증 및 가격 비교",
+  "filmStudioNav": "영화 스튜디오",
+  "filmStudioPromptImported": "영화 스튜디오에서 「{title}」 프롬프트를 가져왔습니다. 내용과 설정을 확인한 후 생성을 누르세요.",
+  "filmStudioShotFallback": "영화 스튜디오의 샷"
 }

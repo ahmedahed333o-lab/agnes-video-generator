@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Dự án",
   "whatsNew.kindSite": "Trang web",
   "mozhenzhenHint": "Trước khi trả tiền cho AI, hãy kiểm tra trên Mozhenzhen:",
-  "mozhenzhenEntry": "xác minh mô hình & so sánh giá"
+  "mozhenzhenEntry": "xác minh mô hình & so sánh giá",
+  "filmStudioNav": "Xưởng phim",
+  "filmStudioPromptImported": "Prompt của “{title}” đã được nhập từ Xưởng phim. Hãy kiểm tra và điều chỉnh cài đặt trước khi nhấn Tạo.",
+  "filmStudioShotFallback": "Cảnh quay từ Xưởng phim"
 }

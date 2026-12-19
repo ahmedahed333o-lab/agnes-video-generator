@@ -927,5 +927,8 @@
   "whatsNew.kindProject": "Project",
   "whatsNew.kindSite": "Website",
   "mozhenzhenHint": "Before you pay for AI, check Mozhenzhen:",
-  "mozhenzhenEntry": "verify models & compare prices"
+  "mozhenzhenEntry": "verify models & compare prices",
+  "filmStudioNav": "Film Studio",
+  "filmStudioPromptImported": "The prompt for “{title}” was imported from Film Studio. Review it and adjust the settings before clicking Create.",
+  "filmStudioShotFallback": "Shot from Film Studio"
 }

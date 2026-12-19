@@ -393,6 +393,103 @@ export function applyMetamorphosisShotPlan(project: FilmProject): FilmProject {
   return project
 }
 
+type Loose = Record<string, unknown>
+
+const asRecord = (value: unknown): Loose | null =>
+  value && typeof value === 'object' && !Array.isArray(value) ? (value as Loose) : null
+const asString = (value: unknown, fallback = ''): string => (typeof value === 'string' ? value : fallback)
+const asNumber = (value: unknown, fallback: number): number => {
+  const parsed = typeof value === 'string' && value.trim() === '' ? NaN : Number(value)
+  return Number.isFinite(parsed) ? parsed : fallback
+}
+const asStringList = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+const asRecordList = (value: unknown): Loose[] =>
+  Array.isArray(value) ? value.map(asRecord).filter((item): item is Loose => item !== null) : []
+
+const SHOT_STATUSES: Shot['status'][] = ['draft', 'approved', 'generated']
+
+/**
+ * Rebuilds a project from untrusted data (an imported JSON file or a saved local draft).
+ * Missing arrays and fields are filled with safe defaults so a partial or hand-edited
+ * file can never crash the studio. Returns null when the data is not a project at all.
+ */
+export function normalizeProject(raw: unknown): FilmProject | null {
+  const source = asRecord(raw)
+  if (!source) return null
+  const id = asString(source.id)
+  const title = asString(source.title)
+  if (!id || !title) return null
+  if (!Array.isArray(source.characters) || !Array.isArray(source.locations) || !Array.isArray(source.scenes)) return null
+
+  const defaults = createEmptyProject(title)
+  const project: FilmProject = {
+    id,
+    title,
+    logline: asString(source.logline),
+    language: asString(source.language, defaults.language),
+    targetDurationSec: asNumber(source.targetDurationSec, defaults.targetDurationSec),
+    aspectRatio: asString(source.aspectRatio, defaults.aspectRatio),
+    genre: asString(source.genre, defaults.genre),
+    theme: asString(source.theme),
+    synopsis: asString(source.synopsis),
+    tone: asString(source.tone, defaults.tone),
+    visualStyle: asString(source.visualStyle, defaults.visualStyle),
+    characters: asRecordList(source.characters).map((item) => ({
+      id: asString(item.id) || makeId('character'),
+      name: asString(item.name),
+      role: asString(item.role),
+      age: asString(item.age),
+      appearance: asString(item.appearance),
+      wardrobe: asString(item.wardrobe),
+      performance: asString(item.performance),
+      voice: asString(item.voice),
+      visualPrompt: asString(item.visualPrompt),
+      referenceUrl: asString(item.referenceUrl),
+    })),
+    locations: asRecordList(source.locations).map((item) => ({
+      id: asString(item.id) || makeId('location'),
+      name: asString(item.name),
+      description: asString(item.description),
+      geography: asString(item.geography),
+      lighting: asString(item.lighting),
+      palette: asString(item.palette),
+      props: asString(item.props),
+      referenceUrl: asString(item.referenceUrl),
+    })),
+    scenes: asRecordList(source.scenes).map((item, sceneIndex) => ({
+      id: asString(item.id) || makeId('scene'),
+      order: asNumber(item.order, sceneIndex + 1),
+      title: asString(item.title),
+      summary: asString(item.summary),
+      emotionalBeat: asString(item.emotionalBeat),
+      durationSec: asNumber(item.durationSec, 60),
+      locationId: asString(item.locationId),
+      characterIds: asStringList(item.characterIds),
+      continuityNotes: asString(item.continuityNotes),
+      shots: asRecordList(item.shots).map((shot) => ({
+        id: asString(shot.id) || makeId('shot'),
+        title: asString(shot.title),
+        durationSec: asNumber(shot.durationSec, 8),
+        shotType: asString(shot.shotType),
+        camera: asString(shot.camera),
+        action: asString(shot.action),
+        dialogue: asString(shot.dialogue),
+        sound: asString(shot.sound),
+        imagePrompt: asString(shot.imagePrompt),
+        videoPrompt: asString(shot.videoPrompt),
+        characterIds: asStringList(shot.characterIds),
+        status: SHOT_STATUSES.includes(shot.status as Shot['status']) ? (shot.status as Shot['status']) : 'draft',
+        reviewNotes: asString(shot.reviewNotes),
+      })),
+    })),
+    createdAt: asString(source.createdAt, defaults.createdAt),
+    updatedAt: asString(source.updatedAt, defaults.updatedAt),
+  }
+  if (typeof source.storyboardVersion === 'number') project.storyboardVersion = source.storyboardVersion
+  return project
+}
+
 export function totalSceneDuration(project: FilmProject): number {
   return project.scenes.reduce((total, scene) => total + Math.max(0, Number(scene.durationSec) || 0), 0)
 }

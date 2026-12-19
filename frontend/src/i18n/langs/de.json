@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Projekt",
   "whatsNew.kindSite": "Website",
   "mozhenzhenHint": "Bevor Sie für KI bezahlen, prüfen Sie Mozhenzhen:",
-  "mozhenzhenEntry": "Modelle verifizieren & Preise vergleichen"
+  "mozhenzhenEntry": "Modelle verifizieren & Preise vergleichen",
+  "filmStudioNav": "Filmstudio",
+  "filmStudioPromptImported": "Der Prompt für „{title}“ wurde aus dem Filmstudio übernommen. Prüfen Sie ihn und passen Sie die Einstellungen an, bevor Sie auf Erstellen klicken.",
+  "filmStudioShotFallback": "Einstellung aus dem Filmstudio"
 }

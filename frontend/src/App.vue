@@ -77,7 +77,7 @@ const NAV: NavEntry[] = [
 
 /** 去掉语言包标签里自带的表情前缀（如「⚡ 一键创作」），图标位置交给 SVG。 */
 function navLabel(key: string): string {
-  return key === 'filmStudioNav' ? 'استوديو الأفلام' : stripEmoji(t(key))
+  return stripEmoji(t(key))
 }
 
 function openFilmShotInGenerator(payload: { prompt: string; shotTitle: string; projectTitle: string }) {

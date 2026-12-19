@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Project",
   "whatsNew.kindSite": "Website",
   "mozhenzhenHint": "Voordat je voor AI betaalt, check Mozhenzhen:",
-  "mozhenzhenEntry": "verifieer modellen en vergelijk prijzen"
+  "mozhenzhenEntry": "verifieer modellen en vergelijk prijzen",
+  "filmStudioNav": "Filmstudio",
+  "filmStudioPromptImported": "De prompt voor “{title}” is geïmporteerd uit de Filmstudio. Controleer hem en pas de instellingen aan voordat je op Maken klikt.",
+  "filmStudioShotFallback": "Shot uit de Filmstudio"
 }

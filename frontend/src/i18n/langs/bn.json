@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "প্রকল্প",
   "whatsNew.kindSite": "ওয়েবসাইট",
   "mozhenzhenHint": "AI-এর জন্য অর্থ প্রদানের আগে Mozhenzhen-এ যাচাই করুন:",
-  "mozhenzhenEntry": "মডেল যাচাই ও মূল্য তুলনা করুন"
+  "mozhenzhenEntry": "মডেল যাচাই ও মূল্য তুলনা করুন",
+  "filmStudioNav": "ফিল্ম স্টুডিও",
+  "filmStudioPromptImported": "“{title}”-এর প্রম্পট ফিল্ম স্টুডিও থেকে আনা হয়েছে। তৈরি করুন চাপার আগে এটি দেখে নিন এবং সেটিংস ঠিক করুন।",
+  "filmStudioShotFallback": "ফিল্ম স্টুডিওর শট"
 }
