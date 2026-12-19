@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "प्रोजेक्ट",
   "whatsNew.kindSite": "वेबसाइट",
   "mozhenzhenHint": "AI के लिए भुगतान करने से पहले Mozhenzhen पर जाँचें:",
-  "mozhenzhenEntry": "मॉडल सत्यापित करें और कीमतों की तुलना करें"
+  "mozhenzhenEntry": "मॉडल सत्यापित करें और कीमतों की तुलना करें",
+  "filmStudioNav": "फ़िल्म स्टूडियो",
+  "filmStudioPromptImported": "“{title}” का प्रॉम्प्ट फ़िल्म स्टूडियो से इम्पोर्ट किया गया है। बनाएँ दबाने से पहले इसे जाँचें और सेटिंग्स समायोजित करें।",
+  "filmStudioShotFallback": "फ़िल्म स्टूडियो का शॉट"
 }

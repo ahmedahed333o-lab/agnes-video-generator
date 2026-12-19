@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Проект",
   "whatsNew.kindSite": "Сайт",
   "mozhenzhenHint": "Прежде чем платить за ИИ, проверьте на Mozhenzhen:",
-  "mozhenzhenEntry": "проверка моделей и сравнение цен"
+  "mozhenzhenEntry": "проверка моделей и сравнение цен",
+  "filmStudioNav": "Киностудия",
+  "filmStudioPromptImported": "Промпт «{title}» импортирован из киностудии. Проверьте его и настройте параметры, прежде чем нажимать «Создать».",
+  "filmStudioShotFallback": "Кадр из киностудии"
 }

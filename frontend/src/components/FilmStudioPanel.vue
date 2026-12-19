@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import {
   applyMetamorphosisShotPlan,
   buildShotPrompt,
@@ -7,6 +7,7 @@ import {
   createMetamorphosisProject,
   inspectContinuity,
   makeId,
+  normalizeProject,
   totalSceneDuration,
   totalShotDuration,
   type Character,
@@ -26,12 +27,17 @@ function initialState(): StudioState {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
-      const parsed = JSON.parse(saved) as StudioState
-      if (Array.isArray(parsed.projects) && parsed.projects.length) {
-        for (const project of parsed.projects) {
+      const parsed = JSON.parse(saved) as { projects?: unknown; activeProjectId?: unknown }
+      // Validate every saved project: one damaged entry must not break the whole studio.
+      const projects = (Array.isArray(parsed.projects) ? parsed.projects : [])
+        .map((item) => normalizeProject(item))
+        .filter((item): item is FilmProject => item !== null)
+      if (projects.length) {
+        for (const project of projects) {
           if (project.title === 'التحوّل' && project.storyboardVersion !== 1) applyMetamorphosisShotPlan(project)
         }
-        return { projects: parsed.projects, activeProjectId: parsed.activeProjectId || parsed.projects[0].id }
+        const savedId = typeof parsed.activeProjectId === 'string' ? parsed.activeProjectId : ''
+        return { projects, activeProjectId: projects.some((item) => item.id === savedId) ? savedId : projects[0].id }
       }
     }
   } catch {
@@ -72,9 +78,20 @@ watch(
   { deep: true },
 )
 
-onBeforeUnmount(() => {
-  if (saveTimer) clearTimeout(saveTimer)
+// Flush pending edits when the tab is closed or hidden; the 350 ms debounce alone could lose them.
+function flushPendingSave() {
+  if (saveTimer) {
+    clearTimeout(saveTimer)
+    saveTimer = undefined
+  }
   persistNow()
+}
+
+onMounted(() => window.addEventListener('pagehide', flushPendingSave))
+
+onBeforeUnmount(() => {
+  window.removeEventListener('pagehide', flushPendingSave)
+  flushPendingSave()
 })
 
 watch(
@@ -134,9 +151,13 @@ function exportProject() {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = (activeProject.value.title || 'film-project').replace(/[^\p{L}\p{N}-]+/gu, '-') + '.json'
+  const safeName = (activeProject.value.title || '').replace(/[^\p{L}\p{N}-]+/gu, '-').replace(/^-+|-+$/g, '')
+  anchor.download = (safeName || 'film-project') + '.json'
+  document.body.appendChild(anchor)
   anchor.click()
-  URL.revokeObjectURL(url)
+  anchor.remove()
+  // Some browsers cancel the download if the object URL is revoked immediately.
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
   copyStatus.value = 'تم تصدير نسخة JSON من المشروع.'
 }
 
@@ -146,12 +167,12 @@ async function importProject(event: Event) {
   if (!file) return
   try {
     const raw = JSON.parse(await file.text())
-    const project = raw?.project || raw
-    if (!project?.id || !project?.title || !Array.isArray(project.characters) || !Array.isArray(project.locations) || !Array.isArray(project.scenes)) {
-      throw new Error('invalid project')
-    }
-    if (project.title === 'التحوّل' && project.storyboardVersion !== 1) applyMetamorphosisShotPlan(project as FilmProject)
-    state.projects.push(project as FilmProject)
+    const project = normalizeProject(raw?.project || raw)
+    if (!project) throw new Error('invalid project')
+    // Importing the same file twice must not create two projects with one id.
+    if (state.projects.some((item) => item.id === project.id)) project.id = makeId('project')
+    if (project.title === 'التحوّل' && project.storyboardVersion !== 1) applyMetamorphosisShotPlan(project)
+    state.projects.push(project)
     state.activeProjectId = project.id
     copyStatus.value = 'تم استيراد المشروع بنجاح.'
   } catch {
@@ -491,7 +512,7 @@ function formatDuration(seconds: number) {
             </article>
 
             <article class="fs-card">
-              <div class="fs-card-head"><div><h4>لقطات المشهد</h4><span class="fs-muted">{{ selectedScene.shots.length }} لقطة · {{ formatDuration(selectedScene.shots.reduce((sum, shot) => sum + shot.durationSec, 0)) }}</span></div><button class="fs-button fs-button-primary" type="button" @click="addShot">＋ إضافة لقطة</button></div>
+              <div class="fs-card-head"><div><h4>لقطات المشهد</h4><span class="fs-muted">{{ selectedScene.shots.length }} لقطة · {{ formatDuration(selectedScene.shots.reduce((sum, shot) => sum + (Number(shot.durationSec) || 0), 0)) }}</span></div><button class="fs-button fs-button-primary" type="button" @click="addShot">＋ إضافة لقطة</button></div>
               <div class="fs-shot-strip">
                 <button v-for="shot in selectedScene.shots" :key="shot.id" type="button" :class="['fs-shot-chip', selectedShotId === shot.id ? 'is-selected' : '']" @click="selectedShotId = shot.id"><b>{{ shot.title }}</b><small>{{ shot.durationSec }} ث · {{ shotStatusLabel(shot.status) }}</small></button>
                 <p v-if="!selectedScene.shots.length" class="fs-empty">أضف اللقطات واحدة تلو الأخرى. المدة الافتراضية 8 ثوانٍ.</p>

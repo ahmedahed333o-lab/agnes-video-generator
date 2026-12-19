@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "โปรเจกต์",
   "whatsNew.kindSite": "เว็บไซต์",
   "mozhenzhenHint": "ก่อนจ่ายเงินให้ AI ตรวจสอบบน Mozhenzhen:",
-  "mozhenzhenEntry": "ตรวจสอบโมเดลและเปรียบเทียบราคา"
+  "mozhenzhenEntry": "ตรวจสอบโมเดลและเปรียบเทียบราคา",
+  "filmStudioNav": "สตูดิโอภาพยนตร์",
+  "filmStudioPromptImported": "นำเข้าพรอมต์ของ “{title}” จากสตูดิโอภาพยนตร์แล้ว โปรดตรวจสอบและปรับการตั้งค่าก่อนกดสร้าง",
+  "filmStudioShotFallback": "ช็อตจากสตูดิโอภาพยนตร์"
 }

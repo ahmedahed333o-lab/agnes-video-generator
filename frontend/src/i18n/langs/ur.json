@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "پروجیکٹ",
   "whatsNew.kindSite": "ویب سائٹ",
   "mozhenzhenHint": "AI کے لیے ادائیگی سے پہلے Mozhenzhen پر چیک کریں:",
-  "mozhenzhenEntry": "ماڈلز کی تصدیق اور قیمتوں کا موازنہ کریں"
+  "mozhenzhenEntry": "ماڈلز کی تصدیق اور قیمتوں کا موازنہ کریں",
+  "filmStudioNav": "فلم اسٹوڈیو",
+  "filmStudioPromptImported": "«{title}» کا پرامپٹ فلم اسٹوڈیو سے درآمد کیا گیا ہے۔ بنائیں دبانے سے پہلے اسے جانچ لیں اور سیٹنگز درست کریں۔",
+  "filmStudioShotFallback": "فلم اسٹوڈیو سے ایک شاٹ"
 }

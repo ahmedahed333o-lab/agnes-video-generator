@@ -3,6 +3,7 @@ import {
   buildShotPrompt,
   createMetamorphosisProject,
   inspectContinuity,
+  normalizeProject,
   totalSceneDuration,
   totalShotDuration,
   type Shot,
@@ -83,3 +84,55 @@ describe('Film Studio production model', () => {
     expect(totalSceneDuration(project)).toBe(900)
   })
 })
+
+describe('normalizeProject (import and saved-draft safety)', () => {
+  it('rejects data that is not a project', () => {
+    expect(normalizeProject(null)).toBeNull()
+    expect(normalizeProject('text')).toBeNull()
+    expect(normalizeProject([])).toBeNull()
+    expect(normalizeProject({})).toBeNull()
+    expect(normalizeProject({ id: 'p', title: 'x', characters: [], locations: [] })).toBeNull()
+    expect(normalizeProject({ id: '', title: 'x', characters: [], locations: [], scenes: [] })).toBeNull()
+  })
+
+  it('keeps a complete project unchanged', () => {
+    const project = createMetamorphosisProject()
+    expect(normalizeProject(JSON.parse(JSON.stringify(project)))).toEqual(project)
+  })
+
+  it('fills missing fields so a partial file cannot crash the continuity check', () => {
+    const partial = {
+      id: 'p1',
+      title: 'مشروع ناقص',
+      characters: [{ id: 'c1', name: 'شخصية' }],
+      locations: [{ id: 'l1', name: 'موقع' }],
+      scenes: [{ id: 's1', title: 'مشهد', locationId: 'l1' }],
+    }
+    const project = normalizeProject(partial)
+    expect(project).not.toBeNull()
+    expect(project!.scenes[0].shots).toEqual([])
+    expect(project!.scenes[0].characterIds).toEqual([])
+    expect(project!.scenes[0].durationSec).toBe(60)
+    expect(project!.targetDurationSec).toBe(900)
+    expect(() => inspectContinuity(project!)).not.toThrow()
+  })
+
+  it('coerces invalid values and drops non-object entries', () => {
+    const project = normalizeProject({
+      id: 'p2', title: 'قيم سيئة', targetDurationSec: 'abc',
+      characters: [null, 5, { id: 'c1', name: 'أ' }],
+      locations: [{ id: 'l1', name: 'ب' }],
+      scenes: [{
+        id: 's1', title: 'م', locationId: 'l1', durationSec: '',
+        shots: [{ id: 'sh1', durationSec: '7', status: 'hacked', characterIds: ['c1', 3, null] }],
+      }],
+    })
+    expect(project!.characters).toHaveLength(1)
+    expect(project!.targetDurationSec).toBe(900)
+    expect(project!.scenes[0].durationSec).toBe(60)
+    expect(project!.scenes[0].shots[0].durationSec).toBe(7)
+    expect(project!.scenes[0].shots[0].status).toBe('draft')
+    expect(project!.scenes[0].shots[0].characterIds).toEqual(['c1'])
+  })
+})
+

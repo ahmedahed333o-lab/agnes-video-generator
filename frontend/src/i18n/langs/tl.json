@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Proyekto",
   "whatsNew.kindSite": "Website",
   "mozhenzhenHint": "Bago magbayad para sa AI, tingnan ang Mozhenzhen:",
-  "mozhenzhenEntry": "i-verify ang mga modelo at ihambing ang mga presyo"
+  "mozhenzhenEntry": "i-verify ang mga modelo at ihambing ang mga presyo",
+  "filmStudioNav": "Film Studio",
+  "filmStudioPromptImported": "Na-import ang prompt para sa “{title}” mula sa Film Studio. Suriin ito at ayusin ang mga setting bago i-click ang Gumawa.",
+  "filmStudioShotFallback": "Shot mula sa Film Studio"
 }

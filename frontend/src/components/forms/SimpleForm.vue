@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, computed, watch } from 'vue'
-import { t } from '@/i18n'
+import { t, tf } from '@/i18n'
 import { stripEmoji } from '@/utils/text'
 import { siteUrl } from '@/utils/siteLinks'
 import { appState } from '@/store'
@@ -78,10 +78,13 @@ watch(
   () => appState.filmStudioHandoffPrompt,
   (prompt) => {
     if (typeof prompt !== 'string' || !prompt.trim()) return
+    // The handed-off prompt belongs to the video form. If the user last left the
+    // image sub-mode open, switch back so the imported prompt is actually visible.
+    subMode.value = 'video'
     video.prompt = prompt
     videoDraft.save({ prompt })
     filmStudioPromptImported.value = true
-    filmStudioImportedTitle.value = appState.filmStudioHandoffTitle || 'لقطة من استوديو الأفلام'
+    filmStudioImportedTitle.value = appState.filmStudioHandoffTitle || t('filmStudioShotFallback')
     appState.filmStudioHandoffPrompt = ''
     appState.filmStudioHandoffTitle = ''
   },
@@ -476,7 +479,7 @@ async function submitImage() {
             <label class="label">{{ t('promptLabel') }} <span class="text-danger">*</span></label>
             <textarea v-model="video.prompt" rows="4" :placeholder="t('promptPlaceholder')" class="field"></textarea>
             <p v-if="draftPromptRestored" class="hint mt-1.5">{{ t('simpleDraftRestored') }}</p>
-            <p v-if="filmStudioPromptImported" class="hint mt-1.5" role="status">تم إدراج برومبت «{{ filmStudioImportedTitle }}» من استوديو الأفلام. راجعه واضبط الإعدادات قبل الضغط على إنشاء.</p>
+            <p v-if="filmStudioPromptImported" class="hint mt-1.5" role="status">{{ tf('filmStudioPromptImported', { title: filmStudioImportedTitle }) }}</p>
           </div>
 
           <!-- 预设摘要 + 修改/恢复默认 -->

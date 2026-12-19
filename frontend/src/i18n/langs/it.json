@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Progetto",
   "whatsNew.kindSite": "Sito ufficiale",
   "mozhenzhenHint": "Prima di pagare per l'IA, controlla Mozhenzhen:",
-  "mozhenzhenEntry": "verifica i modelli e confronta i prezzi"
+  "mozhenzhenEntry": "verifica i modelli e confronta i prezzi",
+  "filmStudioNav": "Studio cinematografico",
+  "filmStudioPromptImported": "Il prompt di «{title}» è stato importato dallo Studio cinematografico. Controllalo e regola le impostazioni prima di fare clic su Crea.",
+  "filmStudioShotFallback": "Inquadratura dallo Studio cinematografico"
 }

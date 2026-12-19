@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Projek",
   "whatsNew.kindSite": "Laman web",
   "mozhenzhenHint": "Sebelum membayar AI, semak Mozhenzhen:",
-  "mozhenzhenEntry": "sahkan model & bandingkan harga"
+  "mozhenzhenEntry": "sahkan model & bandingkan harga",
+  "filmStudioNav": "Studio Filem",
+  "filmStudioPromptImported": "Prompt “{title}” diimport daripada Studio Filem. Semak dan laraskan tetapan sebelum menekan Cipta.",
+  "filmStudioShotFallback": "Syot dari Studio Filem"
 }
