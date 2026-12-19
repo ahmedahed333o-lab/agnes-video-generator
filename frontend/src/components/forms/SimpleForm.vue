@@ -79,6 +79,7 @@ watch(
   (prompt) => {
     if (typeof prompt !== 'string' || !prompt.trim()) return
     video.prompt = prompt
+    videoDraft.save({ prompt })
     filmStudioPromptImported.value = true
     filmStudioImportedTitle.value = appState.filmStudioHandoffTitle || 'لقطة من استوديو الأفلام'
     appState.filmStudioHandoffPrompt = ''
