@@ -49,7 +49,6 @@ let saveTimer: ReturnType<typeof setTimeout> | undefined
 
 function persistNow() {
   try {
-    if (activeProject.value) activeProject.value.updatedAt = new Date().toISOString()
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     persistenceStatus.value = 'تم الحفظ محليًا'
   } catch {
