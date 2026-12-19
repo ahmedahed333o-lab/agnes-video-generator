@@ -1,0 +1,49 @@
+name: Film Studio Frontend Asset Build
+
+on:
+  push:
+    branches:
+      - feature/film-production-studio
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/film-studio-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/film-production-studio
+          persist-credentials: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install locked frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund --ignore-scripts
+
+      - name: Type-check and build production assets
+        working-directory: frontend
+        run: npm run build
+
+      - name: Commit generated static assets when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/
+          if git diff --cached --quiet; then
+            echo "Static assets are already synchronized."
+            exit 0
+          fi
+          git commit -m "build: synchronize Film Studio frontend assets"
+          git push origin HEAD:feature/film-production-studio
