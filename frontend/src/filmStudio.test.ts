@@ -72,6 +72,8 @@ describe('Film Studio production model', () => {
   it('counts shot runtime independently from scene runtime', () => {
     const project = createMetamorphosisProject()
     const scene = project.scenes[0]
+    // Remove the seeded storyboard shots to isolate the additional shot under test.
+    project.scenes.forEach((item) => { item.shots = [] })
     scene.shots.push({
       id: 'shot-a', title: 'أ', durationSec: 8, shotType: 'لقطة قريبة', camera: '',
       action: '', dialogue: '', sound: '', imagePrompt: '', videoPrompt: '', characterIds: [],
