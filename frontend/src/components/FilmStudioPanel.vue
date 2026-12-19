@@ -15,6 +15,8 @@ import {
   type Shot,
 } from '@/filmStudio'
 
+const emit = defineEmits<{ openGenerator: [] }>()
+
 type StudioState = { projects: FilmProject[]; activeProjectId: string }
 type StudioTab = 'overview' | 'story' | 'characters' | 'locations' | 'scenes' | 'continuity'
 const STORAGE_KEY = 'agnes_film_studio_v1'
@@ -260,6 +262,17 @@ function copyShotPrompt() {
   copyText(buildShotPrompt(activeProject.value, selectedScene.value, selectedShot.value), 'تم نسخ برومبت اللقطة مع قواعد الاستمرارية.')
 }
 
+async function copyAndOpenGenerator() {
+  if (!activeProject.value || !selectedScene.value || !selectedShot.value) return
+  try {
+    await navigator.clipboard.writeText(buildShotPrompt(activeProject.value, selectedScene.value, selectedShot.value))
+    copyStatus.value = 'تم نسخ البرومبت الكامل. الصقه في حقل الفيديو داخل مولّد Agnes.'
+    emit('openGenerator')
+  } catch {
+    copyStatus.value = 'تعذّر الوصول إلى الحافظة. استخدم زر نسخ البرومبت ثم افتح مولّد Agnes يدويًا.'
+  }
+}
+
 function approveShot(shot: Shot) {
   shot.status = shot.status === 'approved' ? 'draft' : 'approved'
 }
@@ -486,7 +499,7 @@ function formatDuration(seconds: number) {
                   <label class="fs-field fs-span-2"><span>الشخصيات الظاهرة في اللقطة</span><select v-model="selectedShot.characterIds" class="fs-select" multiple size="4"><option v-for="character in activeProject.characters" :key="character.id" :value="character.id">{{ character.name }}</option></select></label>
                   <label class="fs-field fs-span-2"><span>ملاحظات المراجعة والاستمرارية</span><textarea v-model="selectedShot.reviewNotes" rows="2" class="fs-textarea"></textarea></label>
                 </div>
-                <div class="fs-prompt-actions"><span class="fs-muted">يُدرج المُركّب وصف الشخصيات والموقع والهوية البصرية تلقائيًا.</span><button class="fs-button fs-button-primary" type="button" @click="copyShotPrompt">نسخ برومبت اللقطة الكامل</button></div>
+                <div class="fs-prompt-actions"><span class="fs-muted">يُدرج المُركّب وصف الشخصيات والموقع والهوية البصرية تلقائيًا.</span><div class="flex flex-wrap gap-2"><button class="fs-button" type="button" @click="copyShotPrompt">نسخ البرومبت</button><button class="fs-button fs-button-primary" type="button" @click="copyAndOpenGenerator">نسخ وفتح مولّد Agnes ←</button></div></div>
               </div>
             </article>
           </section>

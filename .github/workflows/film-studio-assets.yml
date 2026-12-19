@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: film-studio-assets-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-sync:
     runs-on: ubuntu-latest

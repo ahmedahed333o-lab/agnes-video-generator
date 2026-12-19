@@ -11,7 +11,7 @@ import { useNavigation } from '@/composables/useNavigation'
 import { useGallery } from '@/composables/useGallery'
 import { useModalA11y } from '@/composables/useModalA11y'
 import { useGa } from '@/composables/useGa'
-import { appState } from '@/store'
+import { appState, rememberTaskType } from '@/store'
 import { stripEmoji } from '@/utils/text'
 import ConfigPanel from '@/components/ConfigPanel.vue'
 import CreatePanel from '@/components/CreatePanel.vue'
@@ -78,6 +78,12 @@ const NAV: NavEntry[] = [
 /** 去掉语言包标签里自带的表情前缀（如「⚡ 一键创作」），图标位置交给 SVG。 */
 function navLabel(key: string): string {
   return key === 'filmStudioNav' ? 'استوديو الأفلام' : stripEmoji(t(key))
+}
+
+function openFilmShotInGenerator() {
+  appState.currentTaskType = 'simple'
+  rememberTaskType('simple')
+  switchMainTab('create')
 }
 
 function switchMainTab(tab: 'create' | 'list' | 'simple' | 'gallery' | 'filmstudio') {
@@ -363,7 +369,7 @@ async function autoReconnectRunningTask() {
 
         <!-- استوديو الإنتاج السينمائي -->
         <div v-show="appState.view === 'filmstudio'">
-          <FilmStudioPanel />
+          <FilmStudioPanel @open-generator="openFilmShotInGenerator" />
         </div>
 
         <!-- 页脚：资源索引 -->
