@@ -32,13 +32,14 @@ export function useNavigation() {
     location.hash = origin === 'list' ? '#/list' : '#/create'
   }
 
-  function parseHash(): { view: 'create' | 'list' | 'gallery' | 'simple' | 'progress'; taskId?: string } {
+  function parseHash(): { view: 'create' | 'list' | 'gallery' | 'simple' | 'filmstudio' | 'progress'; taskId?: string } {
     const h = location.hash || ''
     const m = h.match(/^#\/progress\/(.+)$/)
     if (m) return { view: 'progress', taskId: decodeURIComponent(m[1]) }
     if (h.startsWith('#/list')) return { view: 'list' }
     if (h.startsWith('#/gallery')) return { view: 'gallery' }
     if (h.startsWith('#/simple')) return { view: 'simple' }
+    if (h.startsWith('#/film-studio')) return { view: 'filmstudio' }
     return { view: 'create' }
   }
 

@@ -927,5 +927,8 @@
   "whatsNew.kindProject": "项目",
   "whatsNew.kindSite": "官网",
   "mozhenzhenHint": "买 AI 前先查模真真：",
-  "mozhenzhenEntry": "查真假、比价格"
+  "mozhenzhenEntry": "查真假、比价格",
+  "filmStudioNav": "电影工作室",
+  "filmStudioPromptImported": "已从电影工作室导入「{title}」的提示词。请检查并调整设置后再点击生成。",
+  "filmStudioShotFallback": "来自电影工作室的镜头"
 }

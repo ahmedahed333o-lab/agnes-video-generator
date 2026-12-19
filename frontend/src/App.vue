@@ -11,7 +11,7 @@ import { useNavigation } from '@/composables/useNavigation'
 import { useGallery } from '@/composables/useGallery'
 import { useModalA11y } from '@/composables/useModalA11y'
 import { useGa } from '@/composables/useGa'
-import { appState } from '@/store'
+import { appState, rememberTaskType } from '@/store'
 import { stripEmoji } from '@/utils/text'
 import ConfigPanel from '@/components/ConfigPanel.vue'
 import CreatePanel from '@/components/CreatePanel.vue'
@@ -27,6 +27,7 @@ import RealNameNoticeModal from '@/components/RealNameNoticeModal.vue'
 import LangSwitcher from '@/components/shared/LangSwitcher.vue'
 import SupportFeedbackPanel from '@/components/shared/SupportFeedbackPanel.vue'
 import WhatsNewEntry from '@/components/shared/WhatsNewEntry.vue'
+import FilmStudioPanel from '@/components/FilmStudioPanel.vue'
 
 const { themeIcon, themeLabel, cycleTheme } = useTheme()
 const { visible: toastVisible, message: toastMessage, type: toastType } = useToast()
@@ -59,7 +60,7 @@ watch(
 // ── 视图导航（结构重构：顶部标签 → 左侧导航栏）──
 // 图标为 24×24 stroke path，序号用等宽字体承担「工位编号」的顺序感。
 type NavEntry = {
-  key: 'create' | 'simple' | 'list' | 'gallery'
+  key: 'create' | 'simple' | 'list' | 'gallery' | 'filmstudio'
   labelKey: string
   num: string
   d: string
@@ -71,6 +72,7 @@ const NAV: NavEntry[] = [
   { key: 'simple', labelKey: 'tabSimple', num: '02', d: 'M13 3 4.5 13.5H10l-1 7.5 9-11h-5.5L13 3Z', isNew: true },
   { key: 'list', labelKey: 'tabList', num: '03', d: 'M4 7h16M4 12h16M4 17h10' },
   { key: 'gallery', labelKey: 'tabGallery', num: '04', d: 'M4 5h16v14H4zM4 15.5l4.5-4.5L12 14.5l3-3L20 15.5' },
+  { key: 'filmstudio', labelKey: 'filmStudioNav', num: '05', d: 'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M16 9h4M4 15h4M16 15h4' },
 ]
 
 /** 去掉语言包标签里自带的表情前缀（如「⚡ 一键创作」），图标位置交给 SVG。 */
@@ -78,10 +80,18 @@ function navLabel(key: string): string {
   return stripEmoji(t(key))
 }
 
-function switchMainTab(tab: 'create' | 'list' | 'simple' | 'gallery') {
+function openFilmShotInGenerator(payload: { prompt: string; shotTitle: string; projectTitle: string }) {
+  appState.filmStudioHandoffPrompt = payload.prompt
+  appState.filmStudioHandoffTitle = payload.projectTitle + ' · ' + payload.shotTitle
+  appState.currentTaskType = 'simple'
+  rememberTaskType('simple')
+  switchMainTab('create')
+}
+
+function switchMainTab(tab: 'create' | 'list' | 'simple' | 'gallery' | 'filmstudio') {
   appState.view = tab
   location.hash =
-    tab === 'list' ? '#/list' : tab === 'simple' ? '#/simple' : tab === 'gallery' ? '#/gallery' : '#/create'
+    tab === 'list' ? '#/list' : tab === 'simple' ? '#/simple' : tab === 'gallery' ? '#/gallery' : tab === 'filmstudio' ? '#/film-studio' : '#/create'
   if (tab === 'list') {
     loadTaskList()
     startTaskListTimer()
@@ -357,6 +367,11 @@ async function autoReconnectRunningTask() {
         <!-- 产物画廊 -->
         <div v-show="appState.view === 'gallery'">
           <GalleryPanel />
+        </div>
+
+        <!-- استوديو الإنتاج السينمائي -->
+        <div v-show="appState.view === 'filmstudio'">
+          <FilmStudioPanel @open-generator="openFilmShotInGenerator" />
         </div>
 
         <!-- 页脚：资源索引 -->

@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "プロジェクト",
   "whatsNew.kindSite": "公式サイト",
   "mozhenzhenHint": "AI を買う前に模真真で確認：",
-  "mozhenzhenEntry": "真偽を検証・価格を比較"
+  "mozhenzhenEntry": "真偽を検証・価格を比較",
+  "filmStudioNav": "映画スタジオ",
+  "filmStudioPromptImported": "「{title}」のプロンプトを映画スタジオから取り込みました。内容と設定を確認してから「生成」を押してください。",
+  "filmStudioShotFallback": "映画スタジオのショット"
 }

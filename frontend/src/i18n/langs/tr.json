@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "Proje",
   "whatsNew.kindSite": "Resmî site",
   "mozhenzhenHint": "Yapay zeka için ödeme yapmadan önce Mozhenzhen'e bakın:",
-  "mozhenzhenEntry": "modelleri doğrulayın ve fiyatları karşılaştırın"
+  "mozhenzhenEntry": "modelleri doğrulayın ve fiyatları karşılaştırın",
+  "filmStudioNav": "Film Stüdyosu",
+  "filmStudioPromptImported": "“{title}” istemi Film Stüdyosu'ndan aktarıldı. Oluştur'a tıklamadan önce gözden geçirin ve ayarları düzenleyin.",
+  "filmStudioShotFallback": "Film Stüdyosu'ndan bir çekim"
 }

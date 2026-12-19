@@ -934,5 +934,8 @@
   "whatsNew.kindProject": "المشروع",
   "whatsNew.kindSite": "الموقع الرسمي",
   "mozhenzhenHint": "قبل أن تدفع مقابل الذكاء الاصطناعي، تحقق عبر Mozhenzhen:",
-  "mozhenzhenEntry": "تحقق من النماذج وقارن الأسعار"
+  "mozhenzhenEntry": "تحقق من النماذج وقارن الأسعار",
+  "filmStudioNav": "استوديو الأفلام",
+  "filmStudioPromptImported": "تم إدراج برومبت «{title}» من استوديو الأفلام. راجعه واضبط الإعدادات قبل الضغط على إنشاء.",
+  "filmStudioShotFallback": "لقطة من استوديو الأفلام"
 }
