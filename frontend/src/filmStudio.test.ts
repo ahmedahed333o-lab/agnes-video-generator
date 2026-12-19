@@ -14,6 +14,9 @@ describe('Film Studio production model', () => {
     expect(project.title).toBe('التحوّل')
     expect(project.scenes).toHaveLength(12)
     expect(totalSceneDuration(project)).toBe(900)
+    expect(project.scenes.every((scene) => scene.shots.length === 8)).toBe(true)
+    expect(project.scenes.every((scene) => scene.shots.every((shot) => shot.durationSec <= 12))).toBe(true)
+    expect(totalShotDuration(project)).toBe(900)
     expect(project.characters.map((character) => character.name)).toContain('غريغور سامسا')
   })
 

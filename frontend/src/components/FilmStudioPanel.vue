@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import {
+  applyMetamorphosisShotPlan,
   buildShotPrompt,
   createEmptyProject,
   createMetamorphosisProject,
@@ -27,6 +28,9 @@ function initialState(): StudioState {
     if (saved) {
       const parsed = JSON.parse(saved) as StudioState
       if (Array.isArray(parsed.projects) && parsed.projects.length) {
+        for (const project of parsed.projects) {
+          if (project.title === 'التحوّل' && project.storyboardVersion !== 1) applyMetamorphosisShotPlan(project)
+        }
         return { projects: parsed.projects, activeProjectId: parsed.activeProjectId || parsed.projects[0].id }
       }
     }
@@ -146,6 +150,7 @@ async function importProject(event: Event) {
     if (!project?.id || !project?.title || !Array.isArray(project.characters) || !Array.isArray(project.locations) || !Array.isArray(project.scenes)) {
       throw new Error('invalid project')
     }
+    if (project.title === 'التحوّل' && project.storyboardVersion !== 1) applyMetamorphosisShotPlan(project as FilmProject)
     state.projects.push(project as FilmProject)
     state.activeProjectId = project.id
     copyStatus.value = 'تم استيراد المشروع بنجاح.'
