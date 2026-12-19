@@ -371,7 +371,7 @@ function buildSeedShot(project: FilmProject, seed: SeedShot, index: number): Sho
     summary: beat[1],
     emotionalBeat: beat[2],
     durationSec: 75,
-    locationId: project.locations[0].id,
+    locationId: [3, 6, 9, 11].includes(index) ? (project.locations[1]?.id || project.locations[0].id) : project.locations[0].id,
     characterIds: index < 4 ? [project.characters[0].id, project.characters[1].id, project.characters[3].id] : project.characters.map((c) => c.id),
     continuityNotes: 'حافظ على اتجاه الغرفة ومواقع الباب والنافذة والسرير. اكشف التحول تدريجيًا دون تغيير تصميم المخلوق.',
     shots: (METAMORPHOSIS_SHOT_PLANS[index] || []).map((shot, shotIndex) => buildSeedShot(project, shot, shotIndex)),
