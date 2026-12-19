@@ -33,3 +33,8 @@
 - `frontend/src/components/forms/SimpleForm.vue` — استقبال البرومبت وحفظه كمسودة.
 - `docs/film-studio/PROJECT_BIBLE_AL_TAHAWWUL.md` — ملف الإنتاج التأسيسي.
 - `docs/film-studio/QUICK_START_AR.md` — دليل الاستخدام العربي.
+
+
+## النشر المستقل
+- نُشرت نسخة التخطيط المستقلة كـ Hugging Face Static Space خاص: https://huggingface.co/spaces/Ahmed567gh/metamorphosis-film-studio
+- نوع النشر Static؛ لا يشغّل خادم تطبيق ولا يستخدم مفاتيح API. التخطيط والحفظ محليان في المتصفح، والتوليد ينتقل إلى خدمة Agnes الرسمية.
